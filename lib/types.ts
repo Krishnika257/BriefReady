@@ -1,0 +1,1 @@
+export type Item = { id: string; category: 'deliverable'|'feature'|'constraint'|'date'|'responsibility'|'decision'; text: string; status: 'confirmed'|'unclear'|'missing'; quote?: { text: string; start: number; end: number }; source: 'rule'|'ai'|'client-reply'|'user-edit'; proposed?: boolean; blocking: boolean };
