@@ -100,3 +100,34 @@ main:after{content:"";display:block;width:100%;height:clamp(150px,22vw,280px);ma
 header .text-lg{font-family:'Space Grotesk',Arial,sans-serif!important;font-size:29px!important;font-weight:700!important;letter-spacing:-.045em!important}
 @media(max-width:640px){.landing-hero h1{font-size:clamp(48px,14vw,72px)!important;line-height:1.05!important}.landing-hero p{font-size:18px!important}}
 @media(max-width:700px){.floating-notebook{width:94px;right:1%;bottom:3%;opacity:.82}.landing-hero{padding-right:90px!important}}
+
+/* ===== Hero title: letters pop under the cursor ===== */
+.pop-title{cursor:default}
+.pop-letter{display:inline-block}
+.pop-glyph{display:inline-block;transition:transform .32s cubic-bezier(.34,1.56,.64,1),color .2s ease,text-shadow .3s ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pop-letter:hover .pop-glyph{transform:translateY(-16px) scale(1.18) rotate(-4deg);color:#315b86;text-shadow:0 16px 18px rgba(49,91,134,.3)}
+  .pop-letter:hover+.pop-letter .pop-glyph,.pop-letter:has(+.pop-letter:hover) .pop-glyph{transform:translateY(-7px) scale(1.08)}
+  .pop-letter:hover+.pop-letter+.pop-letter .pop-glyph,.pop-letter:has(+.pop-letter+.pop-letter:hover) .pop-glyph{transform:translateY(-2px) scale(1.02)}
+}
+
+/* ===== Review cards ===== */
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.center-col article{position:relative;overflow:hidden;animation:cardIn .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.center-col article>*{position:relative;z-index:1}
+.center-col article::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(97,149,181,.2),transparent 65%)}
+.center-col article:hover::before{opacity:1}
+.center-col article:hover{transform:translateY(-3px)}
+
+.center-col article[data-status="confirmed"]{border-color:#a8d5bc!important;box-shadow:inset 4px 0 0 #21844e,0 4px 12px #71889b14!important}
+.center-col article[data-status="unclear"]{border-color:#ecd696!important;box-shadow:inset 4px 0 0 #d9a514,0 4px 12px #71889b14!important}
+.center-col article[data-status="missing"]{border-color:#d9a3b5!important;border-style:dashed!important;background:#fffafb!important;box-shadow:inset 4px 0 0 #c4476f,0 4px 12px #71889b14!important}
+
+.center-col article[data-status="confirmed"]:hover{box-shadow:inset 6px 0 0 #21844e,0 12px 24px #21844e26!important}
+.center-col article[data-status="unclear"]:hover{box-shadow:inset 6px 0 0 #d9a514,0 12px 24px #d9a51426!important}
+.center-col article[data-status="missing"]:hover{box-shadow:inset 6px 0 0 #c4476f,0 12px 24px #c4476f26!important}
+
+/* selected card: must stay after the hover rules */
+.center-col article[data-active="true"][data-status]{border-color:#315b86!important;background:#f3f9ff!important;box-shadow:inset 6px 0 0 #315b86,0 0 0 3px #315b862e,0 12px 26px #315b8626!important}
+
+@media (prefers-reduced-motion:reduce){.center-col article{animation:none}.center-col article:hover{transform:none}}
