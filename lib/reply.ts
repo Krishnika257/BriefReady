@@ -1,4 +1,5 @@
 import type { Item } from './types';
+import type { ClientQuestion } from './questions';
 
 /** Split a client's reply into sentence-sized evidence and conservatively map each sentence to an open item. */
 export function splitReply(reply: string, items: Item[]): Array<{ itemId: string; text: string }> {
@@ -19,4 +20,18 @@ export function splitReply(reply: string, items: Item[]): Array<{ itemId: string
     if (target) { used.add(target.id); out.push({ itemId: target.id, text: sentence }); }
   }
   return out;
+}
+
+/** Prefer explicit question numbers (1., 1), Q1:, or 1 -); use keyword matching otherwise. */
+export function matchReply(reply: string, items: Item[], questions: ClientQuestion[]): Array<{ itemId: string; text: string }> {
+  const numbered = [...reply.matchAll(/(?:^|\n)\s*(?:q\s*)?(\d+)\s*(?:[.)\-:]|:\s*)\s*([^\n]+)/gi)];
+  if (!numbered.length) return splitReply(reply, items);
+  const used = new Set<string>();
+  return numbered.flatMap(match => {
+    const question = questions[Number(match[1]) - 1];
+    const text = match[2].trim();
+    if (!question || !text || used.has(question.itemId)) return [];
+    used.add(question.itemId);
+    return [{ itemId: question.itemId, text }];
+  });
 }
