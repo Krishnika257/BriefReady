@@ -1,0 +1,9 @@
+import { describe, expect, it } from 'vitest';
+import { analyse } from '../lib/rules';
+describe('rule analysis',()=>{
+ it('marks maybe a blog later unclear',()=>expect(analyse('Maybe a blog later.').some(i=>i.status==='unclear')).toBe(true));
+ it('retains an explicit no payment constraint',()=>expect(analyse('No payment needed.').some(i=>i.category==='constraint'&&i.status==='confirmed')).toBe(true));
+ it('extracts five pages with a supporting quote',()=>{const result=analyse('Need 5 pages: home, about, contact.');expect(result.some(i=>i.quote?.text.includes('5 pages'))).toBe(true)});
+ it('marks conflicting dates unclear',()=>expect(analyse('Deliver by Friday. Actually, deliver by Monday.').filter(i=>i.category==='date').every(i=>i.status==='unclear')).toBe(true));
+ it('extracts a labeled clinic redesign scope, milestones and budget',()=>{const request='Goal: Make it easier for patients to book appointments on their phones and show up in local Google searches for dental care in Hisar.\nScope: 6 pages (Home, About, Treatments, Doctors, Patient Reviews, and Contact), WhatsApp chat button, appointment request form, mobile speed optimization, and Google Analytics setup.\nTarget timeline: Kickoff on 11 January 2027, aiming to launch by 22 February 2027.\nBudget range: ₹45,000 – ₹65,000.';const found=analyse(request);expect(found.some(i=>i.category==='deliverable'&&/6 pages/.test(i.text))).toBe(true);expect(found.some(i=>i.category==='feature'&&/WhatsApp/.test(i.text))).toBe(true);expect(found.some(i=>i.category==='date'&&/11 January/.test(i.text))).toBe(true);expect(found.some(i=>i.category==='date'&&/22 February/.test(i.text))).toBe(true);expect(found.some(i=>i.category==='constraint'&&/₹45,000/.test(i.text))).toBe(true);expect(found.filter(i=>i.category==='date').every(i=>i.status==='confirmed')).toBe(true)});
+});

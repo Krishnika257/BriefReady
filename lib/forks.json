@@ -1,1 +1,18 @@
-{"modern":["Clean layout with current typography and generous spacing","Bold visual style with strong colours and animation","Minimal layout focused on fast loading and clear navigation"],"simple":["One page with the key information","A small site with only essential pages and features","A workflow with few steps and no optional features"],"quickly":["A first review within 3 business days","Launch by a specific agreed date","A small first version followed by later improvements"]}
+{
+  "modern":["Clean layout, current type, generous spacing","Bold colour, expressive type, and motion","Minimal styling focused on quick loading"],
+  "simple":["One page with essential information","A small site with only core pages","A short user flow with no optional features"],
+  "quickly":["First review within three business days","Launch on a specific agreed date","Small first version, then later improvements"],
+  "fast":["Pages load in under two seconds","Key tasks need no more than three steps","Optimised images and lightweight scripts"],
+  "easy to use":["Large, clearly labelled controls","Short forms with helpful guidance","A simple menu and predictable page layout"],
+  "professional":["Formal tone with restrained colours","Polished photography and consistent typography","Trust signals, credentials, and clear contact details"],
+  "affordable":["Stay within a fixed total budget","Prioritise essentials and defer extras","Use existing content and brand assets"],
+  "accessible":["Keyboard support and visible focus","Readable contrast and scalable text","Labels and alt text for assistive technology"],
+  "secure":["HTTPS and secure form handling","Spam protection on public forms","Limit stored personal information"],
+  "responsive":["Layouts adapt at phone and tablet widths","Mobile-first with a desktop enhancement","A separate mobile navigation pattern"],
+  "scalable":["Add pages without changing the design system","Support higher traffic with caching","Use modular components for future features"],
+  "custom":["Custom visual design from supplied brand assets","Custom features listed and approved in scope","A tailored template with standard components"],
+  "high quality":["Pass an agreed visual review checklist","Meet performance and accessibility targets","Work correctly across named browsers and devices"],
+  "user friendly":["Clear labels and plain language","Primary action visible on each page","Test key tasks with representative users"],
+  "SEO friendly":["Unique titles and descriptions for each page","Local business structured data and location pages","Technical checks for indexing and page speed"],
+  "minimal":["Few colours and generous whitespace","Only essential page sections","Text-first design with restrained imagery"]
+}

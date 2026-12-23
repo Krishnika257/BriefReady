@@ -1,0 +1,22 @@
+[
+{"id":1,"request":"Build a modern website for my bakery quickly.","expected":"modern and quickly unclear"},
+{"id":2,"request":"Maybe a blog later.","expected":"tentative scope unclear"},
+{"id":3,"request":"No payment needed.","expected":"explicit exclusion confirmed"},
+{"id":4,"request":"Need 5 pages: home, about, contact.","expected":"page count has quote"},
+{"id":5,"request":"Deliver by Friday. Actually, deliver by Monday.","expected":"both conflicting dates unclear"},
+{"id":6,"request":"Build a portfolio with a gallery.","expected":"deliverable and feature quoted"},
+{"id":7,"request":"We will provide the photos.","expected":"responsibility quoted"},
+{"id":8,"request":"Finish before 1 August.","expected":"date quoted"},
+{"id":9,"request":"Create a booking form for a salon.","expected":"feature quoted"},
+{"id":10,"request":"Make a simple app, perhaps with login.","expected":"hedged feature unclear"},
+{"id":11,"request":"No login or payment processing.","expected":"constraints quoted"},
+{"id":12,"request":"Client will send copy next week.","expected":"responsibility and date evidence"},
+{"id":13,"request":"Need an about page and contact page.","expected":"deliverables quoted"},
+{"id":14,"request":"Launch in 2 weeks.","expected":"relative date quoted"},
+{"id":15,"request":"Could add search later.","expected":"tentative feature unclear"},
+{"id":16,"request":"Build a website. We provide the text.","expected":"deliverable and responsibility"},
+{"id":17,"request":"Need a gallery and booking form by Friday.","expected":"feature and date"},
+{"id":18,"request":"Create a logo, no revisions needed.","expected":"deliverable and explicit constraint"},
+{"id":19,"request":"The site should be fast and easy to use.","expected":"vague language flagged"},
+{"id":20,"request":"Need 3 pages, launch by June 10, client supplies photos.","expected":"number, date and responsibility evidence"}
+]

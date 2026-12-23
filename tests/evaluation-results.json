@@ -1,0 +1,904 @@
+[
+  {
+    "id": 1,
+    "request": "Build a modern website for my bakery quickly.",
+    "expected": "modern and quickly unclear",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Build a modern website for my bakery quickly",
+        "status": "unclear",
+        "quote": "Build a modern website for my bakery quickly"
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "request": "Maybe a blog later.",
+    "expected": "tentative scope unclear",
+    "items": [
+      {
+        "category": "feature",
+        "text": "Maybe a blog later",
+        "status": "unclear",
+        "quote": "Maybe a blog later"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "request": "No payment needed.",
+    "expected": "explicit exclusion confirmed",
+    "items": [
+      {
+        "category": "constraint",
+        "text": "No payment needed",
+        "status": "confirmed",
+        "quote": "No payment needed"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "request": "Need 5 pages: home, about, contact.",
+    "expected": "page count has quote",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Need 5 pages: home, about, contact",
+        "status": "confirmed",
+        "quote": "Need 5 pages: home, about, contact"
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "request": "Deliver by Friday. Actually, deliver by Monday.",
+    "expected": "both conflicting dates unclear",
+    "items": [
+      {
+        "category": "date",
+        "text": "by Friday",
+        "status": "unclear",
+        "quote": "by Friday"
+      },
+      {
+        "category": "date",
+        "text": "by Monday",
+        "status": "unclear",
+        "quote": "by Monday"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "request": "Build a portfolio with a gallery.",
+    "expected": "deliverable and feature quoted",
+    "items": [
+      {
+        "category": "feature",
+        "text": "with a gallery",
+        "status": "confirmed",
+        "quote": "with a gallery"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "request": "We will provide the photos.",
+    "expected": "responsibility quoted",
+    "items": [
+      {
+        "category": "responsibility",
+        "text": "We will provide the photos",
+        "status": "confirmed",
+        "quote": "We will provide the photos"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "request": "Finish before 1 August.",
+    "expected": "date quoted",
+    "items": [
+      {
+        "category": "date",
+        "text": "before 1 August",
+        "status": "confirmed",
+        "quote": "before 1 August"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "request": "Create a booking form for a salon.",
+    "expected": "feature quoted",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "request": "Make a simple app, perhaps with login.",
+    "expected": "hedged feature unclear",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Make a simple app, perhaps with login",
+        "status": "unclear",
+        "quote": "Make a simple app, perhaps with login"
+      },
+      {
+        "category": "feature",
+        "text": "with login",
+        "status": "confirmed",
+        "quote": "with login"
+      },
+      {
+        "category": "feature",
+        "text": "perhaps with login",
+        "status": "unclear",
+        "quote": "perhaps with login"
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "request": "No login or payment processing.",
+    "expected": "constraints quoted",
+    "items": [
+      {
+        "category": "constraint",
+        "text": "No login or payment processing",
+        "status": "confirmed",
+        "quote": "No login or payment processing"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "request": "Client will send copy next week.",
+    "expected": "responsibility and date evidence",
+    "items": [
+      {
+        "category": "responsibility",
+        "text": "Client will send copy next week",
+        "status": "confirmed",
+        "quote": "Client will send copy next week"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "request": "Need an about page and contact page.",
+    "expected": "deliverables quoted",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Need an about page and contact page",
+        "status": "confirmed",
+        "quote": "Need an about page and contact page"
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "request": "Launch in 2 weeks.",
+    "expected": "relative date quoted",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "request": "Could add search later.",
+    "expected": "tentative feature unclear",
+    "items": [
+      {
+        "category": "feature",
+        "text": "add search later",
+        "status": "unclear",
+        "quote": "add search later"
+      },
+      {
+        "category": "feature",
+        "text": "Could add search later",
+        "status": "unclear",
+        "quote": "Could add search later"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "request": "Build a website. We provide the text.",
+    "expected": "deliverable and responsibility",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Build a website",
+        "status": "confirmed",
+        "quote": "Build a website"
+      },
+      {
+        "category": "responsibility",
+        "text": "We provide the text",
+        "status": "confirmed",
+        "quote": "We provide the text"
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "request": "Need a gallery and booking form by Friday.",
+    "expected": "feature and date",
+    "items": [
+      {
+        "category": "feature",
+        "text": "Need a gallery and booking form by Friday",
+        "status": "confirmed",
+        "quote": "Need a gallery and booking form by Friday"
+      },
+      {
+        "category": "date",
+        "text": "by Friday",
+        "status": "confirmed",
+        "quote": "by Friday"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "request": "Create a logo, no revisions needed.",
+    "expected": "deliverable and explicit constraint",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Create a logo, no revisions needed",
+        "status": "confirmed",
+        "quote": "Create a logo, no revisions needed"
+      },
+      {
+        "category": "constraint",
+        "text": "no revisions needed",
+        "status": "confirmed",
+        "quote": "no revisions needed"
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "request": "The site should be fast and easy to use.",
+    "expected": "vague language flagged",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "request": "Need 3 pages, launch by June 10, client supplies photos.",
+    "expected": "number, date and responsibility evidence",
+    "items": [
+      {
+        "category": "deliverable",
+        "text": "Need 3 pages, launch by June 10, client supplies photos",
+        "status": "confirmed",
+        "quote": "Need 3 pages, launch by June 10, client supplies photos"
+      },
+      {
+        "category": "date",
+        "text": "launch by June 10",
+        "status": "confirmed",
+        "quote": "launch by June 10"
+      },
+      {
+        "category": "date",
+        "text": "by June 10",
+        "status": "confirmed",
+        "quote": "by June 10"
+      },
+      {
+        "category": "feature",
+        "text": "Core features",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "responsibility",
+        "text": "Who provides the content?",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Definition of done",
+        "status": "missing",
+        "quote": null
+      },
+      {
+        "category": "decision",
+        "text": "Revision rounds",
+        "status": "missing",
+        "quote": null
+      }
+    ]
+  }
+]
