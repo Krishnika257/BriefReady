@@ -2,39 +2,69 @@ import type { Item } from './types';
 import { addMissingItems } from './checklist';
 import { proofLock } from './proofLock';
 
-const hedge = /\b(maybe|might|could|possibly|perhaps|later|asap|quickly|soon|modern|simple|easy|fast|aiming to|rough)\b/i;
+const tentative = /\b(?:maybe|might|possibly|perhaps|later|asap|soon|rough)\b|\bcould\b(?!\s+you\b)/i;
 const dateWords = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
-const patterns: Array<{ category: Item['category']; re: RegExp; blocking: boolean }> = [
- {category:'deliverable',re:/\b(?:need|want|build|create|include|make|redesign|design)\b[^.!?\n]{0,140}\b(?:page|pages|site|website|screen|screens|app|logo|menu)\b[^.!?\n]*/gi,blocking:true},
- {category:'feature',re:/\b(?:need|want|include|with|add|set(?:ting)? up)\b[^.!?\n]{0,140}\b(?:form|ordering|payment|search|login|booking|gallery|checkout|feature|chat|analytics|optimization|seo)\b[^.!?\n]*/gi,blocking:true},
- {category:'date',re:new RegExp(`\\b(?:kickoff|start|launch|finish|deadline|by|before|on)\\s+(?:(?:on|by)\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+${dateWords}|${dateWords}\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|Friday|Monday|Tuesday|Wednesday|Thursday|Saturday|Sunday|\\d+\\s+weeks?)`, 'gi'),blocking:true},
- {category:'date',re:new RegExp(`\\b(?:kickoff|launch|deadline|by)\\s+(?:on\\s+)?(?:${dateWords}\\s+\\d{1,2}(?:,?\\s+\\d{4})?|\\d{1,2}\\s+${dateWords}(?:\\s+\\d{4})?)`, 'gi'),blocking:true},
- {category:'responsibility',re:/\b(?:you|we|client|i)\s+(?:will|provide|supply|send|write)[^.!?\n]{0,90}/gi,blocking:true},
- {category:'constraint',re:/(?:₹|Rs\.?|INR)\s?[\d,]+\s*(?:[-–—]|to)\s*(?:₹|Rs\.?|INR)?\s?[\d,]+/gi,blocking:false},
- {category:'constraint',re:/\bno\s+(?:payment|login|database|email|ordering|revisions?)[^.!?\n]*/gi,blocking:false},
- {category:'feature',re:/\b(?:maybe|might|could|perhaps)\b[^.!?\n]{0,100}/gi,blocking:true},
+const vagueWords: Array<{ re: RegExp; text: string; category: Item['category']; blocking: boolean }> = [
+  { re: /\bmodern\b/gi, text: 'Visual style', category: 'decision', blocking: false },
+  { re: /\bquickly\b/gi, text: 'Deadline', category: 'date', blocking: true },
+  { re: /\bsimple\b/gi, text: 'Scope should be simple', category: 'decision', blocking: false },
+  { re: /\bfast\b/gi, text: 'Performance expectation', category: 'decision', blocking: false },
+  { re: /\beasy(?:\s+to\s+use)?\b/gi, text: 'Ease of use', category: 'decision', blocking: false },
 ];
 
-export function analyse(text: string): Item[] {
- const out: Item[]=[]; const seen=new Set<string>();
- const add=(category:Item['category'],quote:string,index:number,blocking:boolean)=>{
-  const q=quote.trim(); if(!q)return; const key=`${category}:${q.toLowerCase()}`;if(seen.has(key))return;seen.add(key);
-  const status=hedge.test(q)?'unclear':'confirmed';out.push({id:`rule-${index}-${out.length}`,category,text:q,status,quote:{text:q,start:index,end:index+q.length},source:'rule',blocking});
- };
- // Extract compact scope bullets into a deliverable and separate feature items.
- const scopeRe=/\bScope\s*:\s*([^\n]+)/gi;
- for(const match of text.matchAll(scopeRe)){
-  const raw=match[1];const base=(match.index??0)+match[0].indexOf(raw);
-  const pages=raw.match(/\b\d+\s+pages?\s*(?:\([^)]*\))?/i);
-  let featureText=raw;
-  if(pages?.index!==undefined){add('deliverable',pages[0].trim(),base+pages.index,true);featureText=raw.slice(0,pages.index)+' '.repeat(pages[0].length)+raw.slice(pages.index+pages[0].length);}
-  const clauses=featureText.split(/,(?![^()]*\))/).flatMap(part=>part.split(/\s+and\s+/i));
-  for(const clause of clauses){const q=clause.trim().replace(/^[-–•]\s*/,'');if(!q||/^\d+\s+pages?$/i.test(q)||/^\([^)]*\)$/.test(q))continue;const idx=raw.indexOf(clause);const cat=/page|website|site|screen/i.test(q)?'deliverable':'feature';add(cat,q,base+idx+(clause.length-clause.trimStart().length),true);}
- }
- // Goals are explicit outcomes, not missing feature requirements.
- for(const match of text.matchAll(/\bGoal\s*:\s*([^\n]+)/gi)){const q=match[1].trim();add('decision',q,(match.index??0)+match[0].indexOf(q),true);}
- for(const p of patterns){for(const m of text.matchAll(p.re)){add(p.category,m[0],m.index??0,p.blocking);}}
- const dates=out.filter(i=>i.category==='date');const dateConflict=/\b(actually|instead|correction|but)\b/i.test(text)||(text.match(/\b(?:by|deadline|due)\b/gi)||[]).length>1;if(dateConflict&&dates.length>1&&new Set(dates.map(i=>i.quote?.text.toLowerCase())).size>1)for(const i of dates)i.status='unclear';
- return proofLock(addMissingItems(out),text);
+function sentences(text: string) {
+  return [...text.matchAll(/[^.!?\n]+(?:[.!?]+|$)/g)].map(match => ({ text: match[0], start: match.index ?? 0 }));
 }
-export function uncoveredSentences(text:string,items:Item[]):string[]{return text.split(/(?<=[.!?])\s+|\n+/).filter(s=>s.trim()&&!items.some(i=>i.quote&&s.includes(i.quote.text)));}
+
+function categoryPriority(category: Item['category']) {
+  return ({ constraint: 5, responsibility: 4, date: 4, feature: 3, deliverable: 2, decision: 1 } as const)[category];
+}
+
+export function analyse(text: string): Item[] {
+  const out: Item[] = [];
+  const bySpan = new Map<string, number>();
+  const add = (category: Item['category'], label: string, quote: string, start: number, blocking: boolean, forceUnclear = false) => {
+    const evidence = quote.trim();
+    if (!evidence) return;
+    const evidenceStart = start + quote.indexOf(evidence);
+    const key = `${evidenceStart}:${evidenceStart + evidence.length}`;
+    const sentence = sentences(text).find(s => evidenceStart >= s.start && evidenceStart < s.start + s.text.length)?.text ?? evidence;
+    const item: Item = { id: `rule-${evidenceStart}-${out.length}`, category, text: label, status: forceUnclear || tentative.test(sentence) ? 'unclear' : 'confirmed', quote: { text: evidence, start: evidenceStart, end: evidenceStart + evidence.length }, source: 'rule', blocking };
+    const previous = bySpan.get(key);
+    if (previous === undefined) { bySpan.set(key, out.length); out.push(item); return; }
+    if (categoryPriority(category) > categoryPriority(out[previous].category)) out[previous] = item;
+  };
+
+  for (const sentence of sentences(text)) {
+    const value = sentence.text;
+    for (const vague of vagueWords) for (const match of value.matchAll(vague.re)) add(vague.category, vague.text, match[0], sentence.start + (match.index ?? 0), vague.blocking, true);
+    for (const match of value.matchAll(/\b(?:maybe|might|could|perhaps)\s+(?:add\s+)?(?:a\s+)?blog(?:\s+later)?\b/gi)) add('feature', 'Blog', match[0], sentence.start + (match.index ?? 0), true, true);
+    for (const match of value.matchAll(/\bWhatsApp\s+chat\s+button\b/gi)) add('feature', 'WhatsApp chat button', match[0], sentence.start + (match.index ?? 0), true);
+    for (const match of value.matchAll(/\bwebsite\s+for\s+(?:my|our|the)\s+([\w-]+)/gi)) {
+      const business = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+      add('deliverable', `${business} website`, match[0], sentence.start + (match.index ?? 0), true);
+    }
+    for (const match of value.matchAll(/\b(?:a|an|the)?\s*([\w-]+)\s+pages?\b/gi)) add('deliverable', /\d/.test(match[1]) ? `${match[1]} pages` : `${match[1][0].toUpperCase() + match[1].slice(1)} page`, match[0], sentence.start + (match.index ?? 0), true);
+    for (const match of value.matchAll(/\b(?:a|an)?\s*(contact\s+form|booking\s+form|appointment\s+request\s+form|menu)\b/gi)) {
+      const phrase = match[1];
+      add(/form/i.test(phrase) ? 'feature' : 'deliverable', phrase[0].toUpperCase() + phrase.slice(1), match[0], sentence.start + (match.index ?? 0), true);
+    }
+    if (/\bonline ordering\b/i.test(value)) add('feature', 'Online ordering', value.trim().replace(/[.!?]+$/, ''), sentence.start, true);
+    for (const match of value.matchAll(/\b(?:payment|search|login|booking|gallery|checkout|chat|analytics|seo)\b/gi)) add('feature', match[0].replace(/\b\w/g, char => char.toUpperCase()), match[0], sentence.start + (match.index ?? 0), true);
+    for (const match of value.matchAll(new RegExp(`\\b(?:kickoff|start|launch|finish|deliver|deadline|by|before|on)\\s+(?:(?:on|by)\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+${dateWords}|${dateWords}\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|Friday|Monday|Tuesday|Wednesday|Thursday|Saturday|Sunday|\\d+\\s+weeks?)`, 'gi'))) add('date', match[0], match[0], sentence.start + (match.index ?? 0), true);
+    for (const match of value.matchAll(/\b(?:we|client|i|you)\s+(?:will\s+)?(?:provide|supply|send|write)\s+[^.!?\n]+/gi)) add('responsibility', match[0], match[0], sentence.start + (match.index ?? 0), true);
+    for (const match of value.matchAll(/\bno\s+(?:payment|login|database|email|ordering|revisions?)[^.!?\n]*/gi)) add('constraint', match[0], match[0], sentence.start + (match.index ?? 0), false);
+    for (const match of value.matchAll(/(?:₹|Rs\.?|INR)\s?[\d,]+\s*(?:[-–—]|to)\s*(?:₹|Rs\.?|INR)?\s?[\d,]+/gi)) add('constraint', match[0], match[0], sentence.start + (match.index ?? 0), false);
+    for (const match of value.matchAll(/\b(?:build|create|need|want|make|redesign|design)\s+(?:a|an)?\s*([\w-]+\s+)?(?:website|site|app|logo)\b/gi)) {
+      const quote = match[0];
+      if (!/website\s+for/i.test(value)) add('deliverable', quote.replace(/^\w+\s+/i, ''), quote, sentence.start + (match.index ?? 0), true);
+    }
+  }
+  const dates = out.filter(item => item.category === 'date' && item.status === 'confirmed');
+  if (/\b(?:actually|instead|correction|but)\b/i.test(text) && dates.length > 1) for (const item of dates) item.status = 'unclear';
+  return proofLock(addMissingItems(out), text);
+}
+
+export function uncoveredSentences(text: string, items: Item[]): string[] {
+  return sentences(text).map(sentence => sentence.text).filter(sentence => sentence.trim() && !items.some(item => item.quote && sentence.includes(item.quote.text)));
+}

@@ -5,10 +5,22 @@
     "expected": "modern and quickly unclear",
     "items": [
       {
-        "category": "deliverable",
-        "text": "Build a modern website for my bakery quickly",
+        "category": "decision",
+        "text": "Visual style",
         "status": "unclear",
-        "quote": "Build a modern website for my bakery quickly"
+        "quote": "modern"
+      },
+      {
+        "category": "date",
+        "text": "Deadline",
+        "status": "unclear",
+        "quote": "quickly"
+      },
+      {
+        "category": "deliverable",
+        "text": "Bakery website",
+        "status": "confirmed",
+        "quote": "website for my bakery"
       },
       {
         "category": "feature",
@@ -19,18 +31,6 @@
       {
         "category": "responsibility",
         "text": "Who provides the content?",
-        "status": "missing",
-        "quote": null
-      },
-      {
-        "category": "date",
-        "text": "Deadline",
-        "status": "missing",
-        "quote": null
-      },
-      {
-        "category": "decision",
-        "text": "Definition of done",
         "status": "missing",
         "quote": null
       },
@@ -49,7 +49,7 @@
     "items": [
       {
         "category": "feature",
-        "text": "Maybe a blog later",
+        "text": "Blog",
         "status": "unclear",
         "quote": "Maybe a blog later"
       },
@@ -91,6 +91,12 @@
     "expected": "explicit exclusion confirmed",
     "items": [
       {
+        "category": "feature",
+        "text": "Payment",
+        "status": "confirmed",
+        "quote": "payment"
+      },
+      {
         "category": "constraint",
         "text": "No payment needed",
         "status": "confirmed",
@@ -99,12 +105,6 @@
       {
         "category": "deliverable",
         "text": "Pages and deliverables",
-        "status": "missing",
-        "quote": null
-      },
-      {
-        "category": "feature",
-        "text": "Core features",
         "status": "missing",
         "quote": null
       },
@@ -141,9 +141,9 @@
     "items": [
       {
         "category": "deliverable",
-        "text": "Need 5 pages: home, about, contact",
+        "text": "5 pages",
         "status": "confirmed",
-        "quote": "Need 5 pages: home, about, contact"
+        "quote": "5 pages"
       },
       {
         "category": "feature",
@@ -184,15 +184,15 @@
     "items": [
       {
         "category": "date",
-        "text": "by Friday",
+        "text": "Deliver by Friday",
         "status": "unclear",
-        "quote": "by Friday"
+        "quote": "Deliver by Friday"
       },
       {
         "category": "date",
-        "text": "by Monday",
+        "text": "deliver by Monday",
         "status": "unclear",
-        "quote": "by Monday"
+        "quote": "deliver by Monday"
       },
       {
         "category": "deliverable",
@@ -233,9 +233,9 @@
     "items": [
       {
         "category": "feature",
-        "text": "with a gallery",
+        "text": "Gallery",
         "status": "confirmed",
-        "quote": "with a gallery"
+        "quote": "gallery"
       },
       {
         "category": "deliverable",
@@ -361,14 +361,20 @@
     "expected": "feature quoted",
     "items": [
       {
-        "category": "deliverable",
-        "text": "Pages and deliverables",
-        "status": "missing",
-        "quote": null
+        "category": "feature",
+        "text": "Booking form",
+        "status": "confirmed",
+        "quote": "a booking form"
       },
       {
         "category": "feature",
-        "text": "Core features",
+        "text": "Booking",
+        "status": "confirmed",
+        "quote": "booking"
+      },
+      {
+        "category": "deliverable",
+        "text": "Pages and deliverables",
         "status": "missing",
         "quote": null
       },
@@ -404,22 +410,22 @@
     "expected": "hedged feature unclear",
     "items": [
       {
+        "category": "decision",
+        "text": "Scope should be simple",
+        "status": "unclear",
+        "quote": "simple"
+      },
+      {
+        "category": "feature",
+        "text": "Login",
+        "status": "unclear",
+        "quote": "login"
+      },
+      {
         "category": "deliverable",
-        "text": "Make a simple app, perhaps with login",
+        "text": "a simple app",
         "status": "unclear",
-        "quote": "Make a simple app, perhaps with login"
-      },
-      {
-        "category": "feature",
-        "text": "with login",
-        "status": "confirmed",
-        "quote": "with login"
-      },
-      {
-        "category": "feature",
-        "text": "perhaps with login",
-        "status": "unclear",
-        "quote": "perhaps with login"
+        "quote": "Make a simple app"
       },
       {
         "category": "responsibility",
@@ -430,12 +436,6 @@
       {
         "category": "date",
         "text": "Deadline",
-        "status": "missing",
-        "quote": null
-      },
-      {
-        "category": "decision",
-        "text": "Definition of done",
         "status": "missing",
         "quote": null
       },
@@ -453,6 +453,18 @@
     "expected": "constraints quoted",
     "items": [
       {
+        "category": "feature",
+        "text": "Login",
+        "status": "confirmed",
+        "quote": "login"
+      },
+      {
+        "category": "feature",
+        "text": "Payment",
+        "status": "confirmed",
+        "quote": "payment"
+      },
+      {
         "category": "constraint",
         "text": "No login or payment processing",
         "status": "confirmed",
@@ -461,12 +473,6 @@
       {
         "category": "deliverable",
         "text": "Pages and deliverables",
-        "status": "missing",
-        "quote": null
-      },
-      {
-        "category": "feature",
-        "text": "Core features",
         "status": "missing",
         "quote": null
       },
@@ -546,9 +552,15 @@
     "items": [
       {
         "category": "deliverable",
-        "text": "Need an about page and contact page",
+        "text": "About page",
         "status": "confirmed",
-        "quote": "Need an about page and contact page"
+        "quote": "an about page"
+      },
+      {
+        "category": "deliverable",
+        "text": "Contact page",
+        "status": "confirmed",
+        "quote": "contact page"
       },
       {
         "category": "feature",
@@ -632,15 +644,9 @@
     "items": [
       {
         "category": "feature",
-        "text": "add search later",
+        "text": "Search",
         "status": "unclear",
-        "quote": "add search later"
-      },
-      {
-        "category": "feature",
-        "text": "Could add search later",
-        "status": "unclear",
-        "quote": "Could add search later"
+        "quote": "search"
       },
       {
         "category": "deliverable",
@@ -681,7 +687,7 @@
     "items": [
       {
         "category": "deliverable",
-        "text": "Build a website",
+        "text": "a website",
         "status": "confirmed",
         "quote": "Build a website"
       },
@@ -724,9 +730,21 @@
     "items": [
       {
         "category": "feature",
-        "text": "Need a gallery and booking form by Friday",
+        "text": "Booking form",
         "status": "confirmed",
-        "quote": "Need a gallery and booking form by Friday"
+        "quote": "booking form"
+      },
+      {
+        "category": "feature",
+        "text": "Gallery",
+        "status": "confirmed",
+        "quote": "gallery"
+      },
+      {
+        "category": "feature",
+        "text": "Booking",
+        "status": "confirmed",
+        "quote": "booking"
       },
       {
         "category": "date",
@@ -766,16 +784,16 @@
     "expected": "deliverable and explicit constraint",
     "items": [
       {
-        "category": "deliverable",
-        "text": "Create a logo, no revisions needed",
-        "status": "confirmed",
-        "quote": "Create a logo, no revisions needed"
-      },
-      {
         "category": "constraint",
         "text": "no revisions needed",
         "status": "confirmed",
         "quote": "no revisions needed"
+      },
+      {
+        "category": "deliverable",
+        "text": "a logo",
+        "status": "confirmed",
+        "quote": "Create a logo"
       },
       {
         "category": "feature",
@@ -815,6 +833,18 @@
     "expected": "vague language flagged",
     "items": [
       {
+        "category": "decision",
+        "text": "Performance expectation",
+        "status": "unclear",
+        "quote": "fast"
+      },
+      {
+        "category": "decision",
+        "text": "Ease of use",
+        "status": "unclear",
+        "quote": "easy to use"
+      },
+      {
         "category": "deliverable",
         "text": "Pages and deliverables",
         "status": "missing",
@@ -840,12 +870,6 @@
       },
       {
         "category": "decision",
-        "text": "Definition of done",
-        "status": "missing",
-        "quote": null
-      },
-      {
-        "category": "decision",
         "text": "Revision rounds",
         "status": "missing",
         "quote": null
@@ -859,21 +883,15 @@
     "items": [
       {
         "category": "deliverable",
-        "text": "Need 3 pages, launch by June 10, client supplies photos",
+        "text": "3 pages",
         "status": "confirmed",
-        "quote": "Need 3 pages, launch by June 10, client supplies photos"
+        "quote": "3 pages"
       },
       {
         "category": "date",
         "text": "launch by June 10",
         "status": "confirmed",
         "quote": "launch by June 10"
-      },
-      {
-        "category": "date",
-        "text": "by June 10",
-        "status": "confirmed",
-        "quote": "by June 10"
       },
       {
         "category": "feature",
