@@ -112,8 +112,6 @@ header .text-lg{font-family:'Space Grotesk',Arial,sans-serif!important;font-size
 }
 
 /* ===== Review cards ===== */
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.center-col article{position:relative;overflow:hidden;animation:cardIn .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
 .center-col article>*{position:relative;z-index:1}
 .center-col article::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(97,149,181,.2),transparent 65%)}
 .center-col article:hover::before{opacity:1}
@@ -131,3 +129,27 @@ header .text-lg{font-family:'Space Grotesk',Arial,sans-serif!important;font-size
 .center-col article[data-active="true"][data-status]{border-color:#315b86!important;background:#f3f9ff!important;box-shadow:inset 6px 0 0 #315b86,0 0 0 3px #315b862e,0 12px 26px #315b8626!important}
 
 @media (prefers-reduced-motion:reduce){.center-col article{animation:none}.center-col article:hover{transform:none}}
+
+/* Title letters fall in on page load */
+@keyframes letterFall{
+  0%{opacity:0;transform:translateY(-70vh) rotate(-25deg)}
+  60%{opacity:1;transform:translateY(12px) rotate(4deg)}
+  80%{transform:translateY(-6px) rotate(-2deg)}
+  100%{opacity:1;transform:none}
+}
+.pop-letter{animation:letterFall .9s cubic-bezier(.4,0,.6,1) backwards}
+
+/* Review cards fall in on scroll */
+@keyframes cardFall{
+  0%{opacity:0;transform:translateY(-140px) rotate(-3deg)}
+  65%{opacity:1;transform:translateY(10px) rotate(.6deg)}
+  82%{transform:translateY(-4px)}
+  100%{opacity:1;transform:none}
+}
+.center-col article{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.center-col article[data-fall="waiting"]{opacity:0}
+.center-col article[data-fall="in"]{animation:cardFall .75s cubic-bezier(.3,.7,.4,1) backwards}
+
+@media (prefers-reduced-motion:reduce){
+  .pop-letter,.center-col article[data-fall="in"]{animation:none}
+}
