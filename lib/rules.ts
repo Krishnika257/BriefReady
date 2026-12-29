@@ -63,6 +63,20 @@ export function analyse(text: string): Item[] {
       const quote = match[0];
       if (!/website\s+for/i.test(value)) add('deliverable', quote.replace(/^\w+\s+/i, ''), quote, sentence.start + (match.index ?? 0), true);
     }
+    for (const match of value.matchAll(/\b(?:kapde|kapda|kapdon)\s+ki\s+(?:dukaan|dukhan|shop)\b/gi)) {
+      add('deliverable', 'Clothing shop website', match[0], sentence.start + (match.index ?? 0), true);
+    }
+    for (const match of value.matchAll(/\b(?:Holi|holi)\s+(?:se|tak|pahle|pehle|pahale)\b/gi)) {
+      add('date', 'Before Holi', match[0], sentence.start + (match.index ?? 0), true);
+    }
+    for (const match of value.matchAll(/\b(?:project|plan)\s*(?:1|one|pehla|ek|first)\s*[:.-]?/gi)) {
+      const quote = match[0].trim();
+      add('decision', 'Project 1 scope', quote, sentence.start + (match.index ?? 0), false, true);
+    }
+    for (const match of value.matchAll(/\b(?:project|plan)\s*(?:2|two|doosra|dusra|second)\s*[:.-]?/gi)) {
+      const quote = match[0].trim();
+      add('decision', 'Project 2 scope', quote, sentence.start + (match.index ?? 0), false, true);
+    }
   }
   const result = proofLock(addMissingItems(uniqueItems(out)), text);
   const disputed = new Set(detectConflicts(text, result).flatMap(conflict => conflict.choices.flatMap(choice => choice.itemIds)));
