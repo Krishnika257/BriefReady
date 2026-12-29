@@ -1,8 +1,9 @@
 import type { Item } from './types';
 import { clientQuestions } from './questions';
+import { uniqueItems } from './deduplicate';
 
 function agreed(items: Item[], predicate: (item: Item) => boolean): string {
-  const values = items
+  const values = uniqueItems(items)
     .filter(item => item.status === 'confirmed' && !item.proposed && predicate(item))
     .map(item => item.text);
   return values.join('; ') || 'To be confirmed';

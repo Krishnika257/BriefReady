@@ -25,11 +25,18 @@ function questionFor(item: Item): string {
 /** The five highest-priority unresolved points, written as questions for the client. */
 export function clientQuestions(items: Item[], overrides: Record<string, string> = {}): ClientQuestion[] {
   const order = new Map(checklist.map((entry, index) => [entry.key, index]));
+  const seen = new Set<string>();
   return items
     .filter(item => item.status !== 'confirmed')
     .sort((a, b) => Number(b.blocking) - Number(a.blocking) || (order.get(checklistKey(a) || 'revisions') ?? 99) - (order.get(checklistKey(b) || 'revisions') ?? 99))
-    .slice(0, 5)
-    .map(item => ({ itemId: item.id, text: overrides[item.id]?.trim() || questionFor(item), blocking: item.blocking }));
+    .map(item => ({ itemId: item.id, text: overrides[item.id]?.trim() || questionFor(item), blocking: item.blocking }))
+    .filter(question => {
+      const key = question.text.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 5);
 }
 
 export function plainQuestions(items: Item[], overrides: Record<string, string> = {}): string {
