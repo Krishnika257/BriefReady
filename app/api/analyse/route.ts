@@ -41,6 +41,7 @@ export async function POST(request: Request) {
 }
 async function generateWithFallback(apiKey: string, prompt: string) {
   const preferred = process.env.GEMINI_MODEL;
+  console.log("Key ends:", process.env.GEMINI_API_KEY?.slice(-4), "Model:", preferred);
   let models: string[];
   try {
     models = selectGeminiModels(await listGeminiModels(apiKey), preferred);
