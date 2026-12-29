@@ -3,6 +3,7 @@ import { detectConflicts, itemsForBrief } from '../lib/conflicts';
 import { briefText } from '../lib/briefTemplate';
 import { analyse } from '../lib/rules';
 import { emptyLibrary, emptyWorkspace, makeProject, readLibrary, saveWorkspace } from '../lib/projects';
+import { seedProjects } from '../lib/seeds';
 
 describe('conflict review', () => {
   it('requires a selection for competing delivery dates and keeps kickoff separate', () => {
@@ -49,5 +50,22 @@ describe('project library', () => {
     const saved = saveWorkspace(empty, { ...emptyWorkspace(), text: 'Need a website.' });
     expect(saved.projects).toHaveLength(1);
     expect(saved.activeId).toBe(saved.projects[0].id);
+  });
+
+  it('restores a project from the seed data', () => {
+    const library = seedProjects(emptyLibrary());
+    const project = library.projects.find(p => p.id === library.activeId);
+    expect(project).toBeDefined();
+    expect(project!.workspace.text).toContain('website');
+  });
+
+  it('creates six projects with the first seed and does not duplicate or overwrite with the second seed', () => {
+    const libraryAfterFirstSeed = seedProjects(emptyLibrary());
+    expect(libraryAfterFirstSeed.projects).toHaveLength(6);
+    const activeProjectId = libraryAfterFirstSeed.activeId;
+
+    const libraryAfterSecondSeed = seedProjects(libraryAfterFirstSeed);
+    expect(libraryAfterSecondSeed.projects).toHaveLength(6);
+    expect(libraryAfterSecondSeed.activeId).toBe(activeProjectId);
   });
 });

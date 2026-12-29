@@ -3,6 +3,7 @@ import type { ConflictResolutions } from './conflicts';
 import { detectConflicts, itemsForBrief } from './conflicts';
 import { uniqueItems } from './deduplicate';
 import { briefText } from './briefTemplate';
+import { analyse } from './rules';
 
 export type Workspace = {
   text: string;
@@ -69,4 +70,24 @@ export function saveWorkspace(library: ProjectLibrary, workspace: Workspace): Pr
   const current = library.projects.find(p => p.id === library.activeId);
   if (!current || JSON.stringify(current.workspace) === JSON.stringify(workspace)) return library;
   return { ...library, projects: library.projects.map(p => p.id === current.id ? { ...p, workspace, updatedAt: new Date().toISOString() } : p) };
+}
+
+// Built-in project demonstrations. The same rule-based analyzer as normal requests is used.
+export const sampleProjects: ReadonlyArray<{name:string;text:string}>=[
+  {name:'Website by Friday',text:'Build a modern website for my bakery quickly. Need a menu page and contact form. Maybe online ordering later. We will provide the menu text. Could you finish by Friday?'},
+  {name:'Bakery',text:'I run a bakery and need a website where customers can see our menu and order custom cakes. Budget is ₹40,000 and I want it live before 15 February.'},
+  {name:'Vague',text:'Hi, I need a website for my business. Something modern. How much will it cost?'},
+  {name:'Two clients in one',text:'My brother needs a website for his photography and I need a website for my tuition classes. Can you make both websites for a budget of ₹25,000?'},
+  {name:'Hotel fix',text:"Our hotel website is very slow and the booking button doesn't work on phones. Please fix it, don't redesign."},
+  {name:'Salon booking',text:'I want a salon booking website. Budget is 15k, or maybe 20k if it includes reminders.'},
+];
+
+export function buildSampleLibrary():ProjectLibrary{
+  const projects=sampleProjects.map(sample=>{
+    const items=analyse(sample.text);
+    const resolutions:ConflictResolutions={};
+    const workspace:Workspace={...emptyWorkspace(),text:sample.text,items,brief:briefText(itemsForBrief(items,detectConflicts(sample.text,items),resolutions),{})};
+    return makeProject(sample.name,workspace);
+  });
+  return {version:1,activeId:projects[0]?.id??null,projects};
 }

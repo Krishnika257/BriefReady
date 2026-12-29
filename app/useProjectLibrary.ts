@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { emptyLibrary, emptyWorkspace, hasWorkspaceContent, libraryKey, makeProject, readLibrary, readWorkspace, saveWorkspace } from '../lib/projects';
 import type { ProjectLibrary, Workspace } from '../lib/projects';
 import { uniqueItems } from '../lib/deduplicate';
+import { seedProjects } from '../lib/seeds'; // Import the seedProjects function from the seed module
 
 export function useProjectLibrary(workspace: Workspace, restore: (workspace: Workspace) => void) {
   const [library, setLibrary] = useState<ProjectLibrary>(emptyLibrary);
@@ -31,6 +32,7 @@ export function useProjectLibrary(workspace: Workspace, restore: (workspace: Wor
           }
         }
       }
+            if (!initial.projects.length) initial = seedProjects(initial);
       setLibrary(initial);
       const active = initial.projects.find(p => p.id === initial.activeId);
       if (active) restoreRef.current({ ...active.workspace, items: uniqueItems(active.workspace.items) });
