@@ -6,7 +6,7 @@ BriefReady helps freelancers and small teams turn informal project requests into
 
 > Nothing invented, nothing lost.
 
-**[Open the live BriefReady app](https://brief-ready-hackethon-project.vercel.app/)** · [Source repository](https://github.com/Krishnika257/BriefReady)
+**[Open the live BriefReady app](https://brief-ready-hackethon-project.vercel.app/)**
 
 The app is open for evaluation without login or signup. The core workflow works without an API key.
 
@@ -64,6 +64,8 @@ To explore quickly, choose **Try a sample** or open a sample from Saved projects
 - A Gemini API key only if you want to use AI analysis or AI reply suggestions
 
 ### Install and start
+
+From the project directory, run
 
 ```bash
 npm install
