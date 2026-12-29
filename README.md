@@ -6,6 +6,8 @@ BriefReady helps freelancers and small teams turn informal project requests into
 
 > Nothing invented, nothing lost.
 
+The [Round 3 product report](output/pdf/BriefReady-Round-3-Product-Report.pdf) describes the three improvements, architecture, verification and roadmap.
+
 ## The problem
 
 Client requests often arrive as scattered messages. Important details such as deliverables, dates, responsibilities, and acceptance criteria can be vague or missing. BriefReady organizes those details while keeping the original request available for review, so teams can clarify expectations before work begins.
@@ -16,7 +18,8 @@ Client requests often arrive as scattered messages. Important details such as de
 2. Review the extracted points beside the original request and check the linked evidence.
 3. Resolve vague language with Fork Cards, edit proposed client questions, and review the essential open questions.
 4. Paste a client reply and evaluate it. Approve or reject suggested answer matches before they update the brief. Optional Gemini suggestions can also be reviewed and approved.
-5. Edit and copy the project brief as plain text or Markdown. Work is saved in the browser so it is available when you return on the same device.
+5. Resolve competing statements, edit the project brief, and copy it as plain text or Markdown or download a PDF handoff.
+6. Use Saved projects to create, reopen, rename, and delete named projects. Each workspace autosaves in the current browser.
 
 ## Features
 
@@ -29,7 +32,9 @@ Client requests often arrive as scattered messages. Important details such as de
 - **Editable brief:** Builds a structured brief from the reviewed information, with unresolved fields identified for confirmation. Copy it as plain text or Markdown.
 - **Client reply loop:** Matches reply text to open points using rules. Review each proposed match before approval; accepted answers are added as client-sourced evidence and recorded in a change log.
 - **Optional Gemini analysis:** Adds separately displayed AI-suggested findings and optional reply matches. AI results require review and can be added to the main review only by the user.
-- **Local save and clear:** Saves the request, findings, AI suggestions, brief, and question edits in browser local storage. Clear work removes the saved workspace.
+- **Conflict review:** Compares competing dates, page counts, scope statements, and responsibilities. Select a source to resolve a conflict. Unresolved claims are excluded from the generated brief.
+- **PDF handoff:** Downloads a paginated project brief with the current scope, responsibilities, open questions, and unresolved conflicts.
+- **Project library:** Saves multiple named workspaces in browser local storage. Projects can be reopened, renamed, or deleted. Existing single-workspace saves are imported automatically.
 - **Responsive interface:** Provides a scrollable landing page and a responsive review workspace for desktop and mobile screens.
 
 ## Technology
@@ -38,6 +43,7 @@ Client requests often arrive as scattered messages. Important details such as de
 - TypeScript and Tailwind CSS
 - Vitest for unit and evaluation tests
 - Optional Gemini API integration through a Next.js server route, with Zod response validation
+- jsPDF for local PDF handoffs
 
 ## Run locally
 
@@ -65,7 +71,7 @@ Create `.env.local` in the project root and add your key:
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Optionally set a model available to your Google AI Studio key:
+BriefReady automatically lists available Gemini Flash models that support content generation. Optionally prioritize a model available to your Google AI Studio project:
 
 ```env
 GEMINI_MODEL=your_available_model_name
@@ -95,7 +101,8 @@ npm start
 - Requests and review data are saved in the current browser’s local storage; this app does not provide a shared account or cloud workspace.
 - The request is sent to Gemini only when a user chooses an AI action and has configured a server-side API key. Email addresses and phone numbers are masked before the API request.
 - The AI prompt treats pasted content as data, and the route validates response structure before returning results. AI suggestions are labeled and remain subject to user review.
-- Local storage is not encrypted. Avoid saving sensitive client information on shared or unmanaged devices, and use the Clear work button when appropriate.
+- Browser storage has a capacity limit. The workspace displays a warning if saving fails. Avoid saving sensitive client information on shared or unmanaged devices.
+- PDF handoffs are rendered as images, so their text may not be selectable.
 - Extraction and matching are best-effort aids. Review quotes, dates, conflicts, and client confirmations before relying on a brief or starting paid work.
 
 ## Project structure
@@ -104,14 +111,21 @@ npm start
 app/
   api/analyse/route.ts   Optional Gemini analysis and reply suggestions
   page.tsx               Landing page and interactive workspace
+  ConflictReview.tsx     Conflict comparison and resolution controls
+  ProjectLibrary.tsx     Named project management
+  useProjectLibrary.ts   Browser persistence and workspace switching
+  HandoffDownload.tsx    PDF download control
+  downloadHandoff.ts     PDF layout and generation
   globals.css            Site and workspace styles
 lib/
   assumptions.ts         Open-item assumptions message
   briefTemplate.ts       Brief formatting and copy text
   checklist.ts           Required decision checklist
+  conflicts.ts           Conflict detection and brief filtering
   forks.json             Vague-term interpretation choices
   mask.ts                Contact detail masking
   proofLock.ts           Evidence validation
+  projects.ts            Saved project data and migration helpers
   questions.ts           Prioritized client questions
   reply.ts               Client reply matching
   rules.ts               Rule-based request extraction
