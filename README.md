@@ -6,7 +6,9 @@ BriefReady helps freelancers and small teams turn informal project requests into
 
 > Nothing invented, nothing lost.
 
-The [Round 3 product report](output/pdf/BriefReady-Round-3-Product-Report.pdf) describes the three improvements, architecture, verification and roadmap.
+**[Open the live BriefReady app](https://brief-ready-hackethon-project.vercel.app/)** · [Source repository](https://github.com/Krishnika257/BriefReady)
+
+The app is open for evaluation without login or signup. The core workflow works without an API key.
 
 ## The problem
 
@@ -20,6 +22,14 @@ Client requests often arrive as scattered messages. Important details such as de
 4. Paste a client reply and evaluate it. Approve or reject suggested answer matches before they update the brief. Optional Gemini suggestions can also be reviewed and approved.
 5. Resolve competing statements, edit the project brief, and copy it as plain text or Markdown or download a PDF handoff.
 6. Use Saved projects to create, reopen, rename, and delete named projects. Each workspace autosaves in the current browser.
+
+To explore quickly, choose **Try a sample** or open a sample from Saved projects. A fresh browser may also include sample projects in its local library.
+
+## Round 3 improvements
+
+1. **Conflict-aware brief review.** Compare competing source quotes for dates, scope, and responsibilities. Resolve conflicts explicitly before the affected claims enter the generated brief.
+2. **Shareable project handoff.** Download a paginated PDF containing reviewed scope, responsibilities, open decisions, and unresolved conflicts.
+3. **Multiple saved projects.** Keep named client workspaces in a local project library and reopen, rename, or delete them without losing the current review state.
 
 ## Features
 
@@ -36,6 +46,7 @@ Client requests often arrive as scattered messages. Important details such as de
 - **PDF handoff:** Downloads a paginated project brief with the current scope, responsibilities, open questions, and unresolved conflicts.
 - **Project library:** Saves multiple named workspaces in browser local storage. Projects can be reopened, renamed, or deleted. Existing single-workspace saves are imported automatically.
 - **Responsive interface:** Provides a scrollable landing page and a responsive review workspace for desktop and mobile screens.
+- **Sample workspaces:** Explore example requests through Try a sample or the preloaded sample projects in the local library.
 
 ## Technology
 
@@ -95,6 +106,14 @@ To create a production build locally:
 npm run build
 npm start
 ```
+
+## Evaluation walkthrough
+
+1. Open the live app and choose **Try a sample**, or paste your own request and start the review.
+2. Select a finding to inspect its evidence. Review missing decisions and use Fork Cards to clarify vague terms.
+3. If competing claims are detected, choose the supported source in Conflict Review. Unresolved claims are withheld from the generated brief.
+4. Paste a client reply, evaluate it, and approve or reject suggested matches.
+5. Edit the project brief, copy it, or download the PDF handoff. Create a named project and reopen it after refreshing the browser.
 
 ## Privacy and responsible use
 
